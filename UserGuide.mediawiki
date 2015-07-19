@@ -14,19 +14,19 @@ Root directory of the project contain sub directory named "examples" where you c
 
 If you need only simple thread implementation, you could use {{{cpptask::Thread}}} class, where you will need override Run method of the class. Or you can use {{{cpptask::ThreadFunction}}} class, which take functor as constructor parameter.
  <nowiki>
-#include <cpptask.h>
-...
-typedef void (*ThreadFunc)(void);
-void ThreadFunc1()
-{
-   //do work
-}
-...
-spptask::ThreadFunction<ThreadFunc> mythread(&ThreadFunc1);
-mythread.Start();
-...
-mythread.Wait();
-...
+ #include <cpptask.h>
+ ...
+ typedef void (*ThreadFunc)(void);
+ void ThreadFunc1()
+ {
+    //do work
+ }
+ ...
+ spptask::ThreadFunction<ThreadFunc> mythread(&ThreadFunc1);
+ mythread.Start();
+ ...
+ mythread.Wait();
+ ...
  </nowiki>
 
 == Atomic variables ==
